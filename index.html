@@ -344,7 +344,7 @@ button.rowi:hover { background: var(--panel-2); }
 .dlg-acts .btn { flex: 1 1 auto; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabh) + 26px + env(safe-area-inset-bottom, 0px)); background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 10px; font-size: .86rem; font-weight: 600; z-index: 40; max-width: calc(100% - 32px); }
 </style>
-</head>
+<style>.v3menu.jump{display:block;overflow:visible;white-space:normal}.v3menu h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;margin:20px 0 8px;color:var(--muted)}.v3group{border:1px solid var(--line);border-radius:16px;overflow:hidden}.v3menu .v3group button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:0;padding:15px;text-align:left;background:transparent;color:inherit;white-space:normal;font-size:.95rem}.v3group button+button{border-top:1px solid var(--line)}.v3group button span{width:24px;text-align:center;font-size:1.2rem}.v3group button b{margin-left:auto}.v3tagrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}.v3tagrow strong{flex:1;min-width:100px}</style></head>
 <body>
 <div class="app">
   <header class="head">
@@ -369,7 +369,7 @@ button.rowi:hover { background: var(--panel-2); }
       </div>
       <div class="foot mny" id="ini-prev"></div>
     </div>
-    <div class="card"><div class="card-head"><h2>Smart Import</h2><span class="muted small">PRO v2.0</span></div><button class="btn primary" id="b-smart-home" type="button" style="width:100%">Importar notificações</button></div>
+    <div class="card"><div class="card-head"><h2>Smart Import</h2><span class="muted small">PRO v3.0</span></div><button class="btn primary" id="b-smart-home" type="button" style="width:100%">Importar notificações</button></div>
     <div class="card" id="ini-livre">
       <div class="card-head"><h2 id="livre-tit">Para gastar até ao fim do mês</h2><span class="muted small" id="livre-dias"></span></div>
       <div class="livre-big mny" id="livre-v">—</div>
@@ -456,9 +456,7 @@ button.rowi:hover { background: var(--panel-2); }
 
   <!-- MAIS -->
   <section id="s-mais" class="screen" hidden>
-    <div class="jump">
-      <button data-jump="m-sync">Sincronizar</button><button data-jump="m-cartoes">Cartões</button><button data-jump="m-fixas">Fixas e prestações</button><button data-jump="m-cats">Categorias</button><button data-jump="m-contas">Contas</button><button data-jump="m-smart">Smart Import</button><button data-jump="m-imp">Importar extrato</button><button data-jump="m-lemb">Lembretes</button><button data-jump="m-tema">Aparência</button><button data-jump="m-backup">Cópia de segurança</button>
-    </div>
+<div class="v3menu jump"><h2>MRC Finance PRO <small>3.0</small></h2><p class="muted small">Gestão e personalização</p><h3>Gestão</h3><div class="v3group"><button data-jump="m-contas"><span>💳</span>Contas<b>›</b></button><button data-jump="m-cartoes"><span>▣</span>Cartões de crédito<b>›</b></button><button data-jump="m-cats"><span>◈</span>Categorias e subcategorias<b>›</b></button><button data-jump="m-tags"><span>#</span>Tags / Etiquetas<b>›</b></button><button data-jump="m-fixas"><span>↻</span>Fixas e prestações<b>›</b></button></div><h3>Automatização</h3><div class="v3group"><button data-jump="m-smart"><span>◎</span>Smart Import · MB WAY / Neteller<b>›</b></button><button data-jump="m-imp"><span>⇩</span>Importar extrato<b>›</b></button><button data-jump="m-lemb"><span>♧</span>Lembretes<b>›</b></button></div><h3>Configurações</h3><div class="v3group"><button data-jump="m-tema"><span>◐</span>Aparência<b>›</b></button><button data-jump="m-sync"><span>⇄</span>Sincronização<b>›</b></button><button data-jump="m-backup"><span>▤</span>Backup e exportação<b>›</b></button></div></div>
     <div class="card" id="m-sync">
       <div class="card-head"><h2>Sincronizar telemóvel e computador</h2><span class="sync-dot" id="sync-dot" aria-hidden="true"></span></div>
       <div id="sync-box" style="display:flex;flex-direction:column;gap:10px"></div>
@@ -480,7 +478,7 @@ button.rowi:hover { background: var(--panel-2); }
       <div id="cats" style="display:flex;flex-direction:column;gap:8px"></div>
       <div class="row-add"><input id="nova-cat" placeholder="Nova categoria"><button class="btn" id="add-cat">Adicionar</button></div>
     </div>
-    <div class="card" id="m-contas">
+    <div class="card" id="m-tags"><h2>Tags / Etiquetas</h2><p class="muted small">Crie etiquetas independentes e organize os movimentos existentes.</p><div class="row-add"><input id="v3-tag-new" placeholder="Nova etiqueta"><button class="btn" id="v3-tag-add">Adicionar</button></div><div id="v3-tags"></div></div><div class="card" id="m-contas">
       <h2>Contas</h2>
       <div class="muted small">O saldo inicial é o que a conta tinha antes do primeiro movimento registado.</div>
       <div id="contas"></div>
@@ -671,7 +669,7 @@ button.rowi:hover { background: var(--panel-2); }
 
   // ================= regras =================
   const catOf = (t, nome) => (cfg[t] || []).find((c) => same(c.nome, nome));
-  const colorOf = (t, nome) => { const i = (cfg[t] || []).findIndex((c) => same(c.nome, nome)); return HUES[((i < 0 ? (cfg[t] || []).length : i) + (t === 'receita' ? 5 : 0)) % HUES.length]; };
+  const colorOf = (t, nome) => { const custom=catOf(t,nome)?.cor; if(/^#[0-9a-f]{6}$/i.test(custom||''))return custom; const i = (cfg[t] || []).findIndex((c) => same(c.nome, nome)); return HUES[((i < 0 ? (cfg[t] || []).length : i) + (t === 'receita' ? 5 : 0)) % HUES.length]; };
   const iconOf = (t, nome) => { const c = catOf(t, nome); return (c && c.icone) || DEF_ICON[norm(nome).toLocaleLowerCase('pt')] || (t === 'receita' ? '💶' : '🧾'); };
   const icBox = (t, nome) => el('span', { class: 'ic', style: 'background:' + colorOf(t, nome) + '26', text: iconOf(t, nome), 'aria-hidden': 'true' });
   const icPlain = (emoji, bg) => el('span', { class: 'ic', style: 'background:' + (bg || 'var(--panel-2)'), text: emoji, 'aria-hidden': 'true' });
@@ -1230,7 +1228,7 @@ button.rowi:hover { background: var(--panel-2); }
   }
 
   // ================= MAIS =================
-  function renderMais() { renderSync(); renderCartoes(); renderFixas(); renderCats(); renderContas(); renderBackup(); renderLembretes(); }
+  function renderMais() { renderSync(); renderCartoes(); renderFixas(); renderCats(); renderV3Tags(); renderContas(); renderBackup(); renderLembretes(); }
 
   $('cartao-novo').addEventListener('click', () => editarCartao(null));
   function editarCartao(c) {
@@ -1340,7 +1338,7 @@ button.rowi:hover { background: var(--panel-2); }
     const outras = cfg[t].filter((x) => x !== c);
     const fields = [
       { id: 'nome', label: 'Nome', value: c.nome },
-      { id: 'icone', type: 'icon', label: 'Ícone', value: iconOf(t, c.nome) }
+      { id: 'icone', type: 'icon', label: 'Ícone', value: iconOf(t, c.nome) }, {id:'cor',label:'Cor (ex.: #28ad90)',value:c.cor||''}
     ];
     if (t === 'despesa') { fields.push({ id: 'orc', type: 'money', label: 'Orçamento (€)', value: c.orcamento ? vstr(c.orcamento) : '' }); fields.push({ id: 'per', type: 'select', label: 'Este valor é', value: String(perOf(c)), options: [['1', 'Por mês'], ['6', 'Por semestre'], ['12', 'Por ano']], hint: 'Use semestral ou anual para gastos que não são todos os meses (seguros, IUC, férias, prendas de Natal).' }); }
     if (usados) fields.push({ id: 'dest', type: 'select', label: 'Se apagar, os ' + usados + ' movimentos passam para', value: '', options: [['', 'Ficam como estão']].concat(outras.map((x) => [x.nome, x.nome])) });
@@ -1352,7 +1350,7 @@ button.rowi:hover { background: var(--panel-2); }
         { label: 'Guardar', kind: 'primary', fn: (v) => {
           const nome = norm(v.nome); if (!nome) return 'Escreva um nome.';
           if (t === 'despesa') { const o = parseValor(v.orc || '0'); if (isNaN(o) || o < 0) return 'Orçamento inválido.'; c.orcamento = o; c.orcPer = Number(v.per) || 1; }
-          if (v.icone) c.icone = v.icone;
+          if(v.cor && !/^#[0-9a-f]{6}$/i.test(v.cor))return "Cor inválida. Use # seguido de seis caracteres hexadecimais."; c.cor=v.cor||''; if (v.icone) c.icone = v.icone;
           if (!same(nome, c.nome) || nome !== c.nome) {
             const outra = catOf(t, nome);
             if (outra && outra !== c) {
@@ -1423,6 +1421,7 @@ button.rowi:hover { background: var(--panel-2); }
     marcar();
     return box;
   }
+  const v3Expanded = new Set();
   function renderCats() {
     const box = $('cats');
     const act = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : null;
@@ -1433,7 +1432,8 @@ button.rowi:hover { background: var(--panel-2); }
       const top = el('div', { class: 'cat-top' }, [ib, el('span', { class: 'nm', text: c.nome, role: 'button', tabindex: '0', onclick: () => editarCat(cTipo, c) })]);
       if (cTipo === 'despesa') { const inp = el('input', { id: 'orc-' + ci, inputmode: 'decimal', value: c.orcamento ? vstr(c.orcamento) : '', placeholder: '0', 'aria-label': 'Orçamento de ' + c.nome }); inp.addEventListener('change', () => { const v = parseValor(inp.value || '0'); if (!isNaN(v) && v >= 0) { c.orcamento = v; save(); } }); top.append(el('label', {}, [document.createTextNode('€/' + PER_TXT[perOf(c)]), inp])); }
       top.append(el('button', { class: 'icon-btn edit', text: '✏️ Editar', 'aria-label': 'Editar ou apagar ' + c.nome, onclick: () => editarCat(cTipo, c) }));
-      const card = el('div', { class: 'cat' }, [top]);
+      const key=cTipo+':'+c.nome; const card = el('div', { class: 'cat' }, [top]);
+      card.append(el('button',{class:'btn',text:(v3Expanded.has(key)?'▾ ':'▸ ')+c.subs.length+' subcategorias',onclick:()=>{if(v3Expanded.has(key))v3Expanded.delete(key);else v3Expanded.add(key);renderCats();}}));
       if (iconOpen === ci) card.append(iconPicker(iconOf(cTipo, c.nome), (e) => { c.icone = e; iconOpen = null; save(); renderCats(); }));
       const chips = el('div', { class: 'chips' });
       c.subs.forEach((s) => chips.append(el('span', { class: 'chip' }, [el('span', { class: 'chip-t', text: s, role: 'button', tabindex: '0', onclick: () => editarSub(cTipo, c, s) }), el('button', { 'aria-label': 'Remover ' + s, text: '×', onclick: () => { c.subs = c.subs.filter((x) => x !== s); save(); renderCats(); } })])));
@@ -1441,7 +1441,7 @@ button.rowi:hover { background: var(--panel-2); }
       const addSub = () => { const n = norm(add.value); if (n && !c.subs.some((x) => same(x, n))) { c.subs.push(n); save(); renderCats(); const again = $(add.id); if (again) again.focus(); } };
       add.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addSub(); } });
       add.addEventListener('blur', () => { if (norm(add.value)) addSub(); });
-      chips.append(add); card.append(chips); box.append(card);
+      chips.append(add,el('button',{class:'btn',text:'Adicionar',onclick:addSub})); if(v3Expanded.has(key))card.append(chips); box.append(card);
     });
     if (!cfg[cTipo].length) box.append(el('div', { class: 'empty', text: 'Ainda sem categorias.' }));
     if (act && $(act)) $(act).focus();
@@ -1959,9 +1959,20 @@ button.rowi:hover { background: var(--panel-2); }
   const tagsDe = (m) => (Array.isArray(m && m.tags) ? m.tags.filter(Boolean) : []);
   function todasTags() {
     const n = new Map();
+    (cfg.tagsCatalogo || []).forEach(t=>n.set(t.toLocaleLowerCase('pt'),{t,c:0,u:''}));
     allMovs().forEach((m) => tagsDe(m).forEach((t) => { const k = t.toLocaleLowerCase('pt'); const x = n.get(k) || { t, c: 0, u: '' }; x.c++; if (String(m.criado || '') > x.u) x.u = String(m.criado || ''); n.set(k, x); }));
     return [...n.values()].sort((a, b) => b.u.localeCompare(a.u) || b.c - a.c).map((x) => x.t);
   }
+  function renderV3Tags(){
+    const box=$('v3-tags'); box.textContent='';
+    todasTags().forEach(t=>{
+      const used=allMovs().filter(m=>tagsDe(m).some(x=>same(x,t)));
+      const edit=()=>dialog({title:'Editar etiqueta',fields:[{id:'nome',label:'Nome',value:t}],actions:[{label:'Guardar',kind:'primary',fn:v=>{const n=norm(v.nome).replace(/^#/,'');if(!n)return 'Indique um nome.';if(todasTags().some(x=>!same(x,t)&&same(x,n)))return 'Já existe essa etiqueta.';cfg.tagsCatalogo=[...new Set((cfg.tagsCatalogo||[]).filter(x=>!same(x,t)).concat(n))];used.forEach(m=>m.tags=[...new Set(tagsDe(m).map(x=>same(x,t)?n:x))]);save();renderV3Tags();}},{label:'Cancelar',fn:()=>{}}]});
+      box.append(el('div',{class:'v3tagrow'},[el('strong',{text:'#'+t+' · '+used.length}),el('button',{class:'btn',text:'Editar',onclick:edit}),armed(el('button',{class:'btn',text:'Remover'}),'Remover','Confirmar',()=>{cfg.tagsCatalogo=(cfg.tagsCatalogo||[]).filter(x=>!same(x,t));used.forEach(m=>m.tags=tagsDe(m).filter(x=>!same(x,t)));save();renderV3Tags();})]));
+    }); if(!box.children.length)box.append(el('p',{class:'muted small',text:'Ainda sem etiquetas.'}));
+  }
+  $('v3-tag-add').addEventListener('click',()=>{const n=norm($('v3-tag-new').value).replace(/^#/,'');if(!n)return;if(todasTags().some(x=>same(x,n))){toast('Etiqueta já existente');return;} (cfg.tagsCatalogo||(cfg.tagsCatalogo=[])).push(n);save();$('v3-tag-new').value='';renderV3Tags();});
+  $('v3-tag-new').addEventListener('keydown',e=>{if(e.key==='Enter'){$('v3-tag-add').click();}});
   function drawTags() {
     const row = $('tagrow'); row.textContent = '';
     ent.tags = ent.tags || [];
@@ -2494,26 +2505,32 @@ button.rowi:hover { background: var(--panel-2); }
   }
 
 
-  function smartParse(raw) {
-    const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean), out=[];
-    let source='';
-    for(const line of lines){
-      if(/^(neteller|paypal|mb\s*way)\b/i.test(line)) source=line.match(/^(neteller|paypal|mb\s*way)/i)[0];
-      if(/reembolso|refund|recebeu|recebido|received|recusad|declined|falhou|cancelad/i.test(line)) continue;
-      const m=line.match(/(?:EUR|€)\s*(\d+(?:[.,]\d{2}))|\b(\d+(?:[.,]\d{2}))\s*(?:EUR|€)/i);
-      if(!m) continue;
-      const valor=Number((m[1]||m[2]).replace(',','.'));
-      if(!(valor>0)) continue;
-      let desc=line.slice(m.index+m[0].length).replace(/^\s*(?:em|a|at|to|para|no|na)\s+/i,'').replace(/[.!]+$/,'').trim();
-      if(!desc) desc=line.slice(0,m.index).replace(/^(?:pagamento|compra|payment|paid|you paid|pagou)\s*(?:de|of|a)?\s*/i,'').replace(/\s*(?:de|of)\s*$/i,'').trim();
-      out.push({source,valor,desc:desc||'',raw:line});
+  function smartParse(raw, now=new Date()) {
+    const out=[]; let source='', date='', time='';
+    const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const days=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+    for(const line of raw.split(/\n+/).map(x=>x.trim()).filter(Boolean)){
+      const src=line.match(/^(neteller|paypal|mb\s*way)\b/i); if(src){source=/mb/i.test(src[0])?'MB WAY':src[0];date='';time='';}
+      const d=new Date(now); const rel=line.match(/\b(hoje|ontem|domingo|segunda|terça|quarta|quinta|sexta|sábado)(?:-feira)?\b/i);
+      const explicit=line.match(/\b(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})\b/);
+      if(explicit){const dt=new Date(+explicit[3],+explicit[2]-1,+explicit[1]); if(dt.getDate()===+explicit[1]&&dt.getMonth()===+explicit[2]-1)date=fmt(dt);}
+      else if(rel){const k=rel[1].toLowerCase(); const delta=k==='hoje'?0:k==='ontem'?1:(d.getDay()-days.indexOf(k)+7)%7; d.setDate(d.getDate()-delta);date=fmt(d);}
+      const t=line.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/); if(t)time=t[0];
+      if(/recusad|declined|falhou|cancelad|pendente|pedido de dinheiro|solicitou|levantamento/i.test(line))continue;
+      const m=line.match(/(?:EUR|€)\s*(\d+(?:[.,]\d{2}))|\b(\d+(?:[.,]\d{2}))\s*(?:EUR|€)/i); if(!m)continue;
+      const tipo=/reembolso|refund|recebeu|recebido|received/i.test(line)?'receita':'despesa';
+      if(!/pagou|pagamento|compra|payment|paid|enviou|enviado|recebeu|recebido|received|reembolso|refund|transfer/i.test(line))continue;
+      const valor=Number((m[1]||m[2]).replace(',','.')); if(!(valor>0))continue;
+      let desc=line.slice(m.index+m[0].length).replace(/^\s*(?:em|a|at|to|para|no|na|de|from)\s+/i,'').replace(/\s*(?:[.!]|toque para ver mais).*$/i,'').trim();
+      if(!desc)desc=line.slice(0,m.index).replace(/^(?:pagamento|compra|payment|paid|you paid|pagou|recebeu|enviou)\s*(?:de|of|a)?\s*/i,'').trim();
+      out.push({source,valor,desc,raw:line,tipo,date,time}); date='';time='';
     } return out;
   }
   function abrirSmart(initial='') {
     const b=abrirPainel('MRC Smart Scan');
     const raw=el('textarea',{rows:'7',placeholder:'Cole aqui o texto das notificações…',style:'width:100%;font-size:16px'}); raw.value=initial;
     const msg=el('div',{class:'sheet-msg'}), list=el('div',{class:'form'});
-    b.append(el('p',{class:'muted small',text:'No iPhone: faça uma captura, abra em Fotografias, selecione o texto com Texto em direto e copie. Cole abaixo. Os dados são processados neste dispositivo. Confirme data, conta e comerciante.'}),raw,el('button',{class:'btn primary',type:'button',text:'Analisar texto',onclick:analisar}),msg,list);
+    b.append(el('p',{class:'muted small',text:'No iPhone: faça uma captura, abra em Fotografias, selecione o texto com Texto em direto e copie. Cole abaixo. Os dados são processados neste dispositivo. Confirme data, conta e comerciante.'}),raw,el('button',{class:'btn',type:'button',text:'Colar notificações',onclick:async()=>{try{raw.value=await navigator.clipboard.readText();}catch(e){msg.textContent='Mantenha o dedo na caixa de texto e escolha Colar.';raw.focus();}}}),el('button',{class:'btn primary',type:'button',text:'Analisar texto',onclick:analisar}),msg,list);
     const photo=el('input',{type:'file',accept:'image/*','aria-label':'Escolher captura de ecrã'});
     const scan=el('button',{class:'btn primary',type:'button',text:'Ler imagem (OCR)'});
     const status=el('p',{class:'muted small',role:'status'});
@@ -2537,16 +2554,16 @@ button.rowi:hover { background: var(--panel-2); }
       list.replaceChildren(); const rows=smartParse(raw.value); msg.textContent=rows.length?rows.length+' possíveis pagamentos. Confirme todos os campos.':'Não foram encontrados valores em EUR. Use um pagamento por linha, com valor e comerciante.';
       const entries=[];
       for(const r of rows){
-        const box=el('div',{class:'card form'}), ck=el('input',{type:'checkbox'}), desc=el('input',{value:r.desc,placeholder:'Comerciante'}), val=el('input',{type:'number',min:'0.01',step:'0.01',value:r.valor}), date=el('input',{type:'date',value:hoje()}), account=el('select'), cat=el('select'), sub=el('select'), warn=el('div',{class:'muted small'});
+        const box=el('div',{class:'card form'}), ck=el('input',{type:'checkbox'}), desc=el('input',{value:r.desc,placeholder:'Comerciante'}), val=el('input',{type:'number',min:'0.01',step:'0.01',value:r.valor}), date=el('input',{type:'date',value:r.date}), account=el('select'), cat=el('select'), sub=el('select'), warn=el('div',{class:'muted small'});
         const field=(label,node)=>el('label',{class:'field'},[el('span',{class:'small muted',text:label}),node]);
         account.append(el('option',{value:'',text:'Escolher conta…'})); cfg.contas.forEach(c=>account.append(el('option',{value:c.nome,text:c.nome}))); const match=cfg.contas.find(c=>same(c.nome,r.source)); if(match) account.value=match.nome;
-        cat.append(el('option',{value:'',text:'Escolher categoria…'})); cfg.despesa.forEach(c=>cat.append(el('option',{value:c.nome,text:c.nome})));
-        function subs(v=''){sub.replaceChildren(el('option',{value:'',text:'Sem subcategoria'})); (catOf('despesa',cat.value)?.subs||[]).forEach(x=>sub.append(el('option',{value:x,text:x}))); sub.value=v;}
-        const sg=sugerirCat(r.desc,'despesa'); if(sg)cat.value=sg.cat; subs(sg?.sub||''); cat.onchange=()=>subs();
-        function duplicate(){return allMovs().some(m=>m.tipo==='despesa'&&!m.skip&&m.data===date.value&&Math.abs(m.valor-Number(val.value))<.005&&same(m.descricao,desc.value));}
+        cat.append(el('option',{value:'',text:'Escolher categoria…'})); cfg[r.tipo].forEach(c=>cat.append(el('option',{value:c.nome,text:c.nome})));
+        function subs(v=''){sub.replaceChildren(el('option',{value:'',text:'Sem subcategoria'})); (catOf(r.tipo,cat.value)?.subs||[]).forEach(x=>sub.append(el('option',{value:x,text:x}))); sub.value=v;}
+        const sg=sugerirCat(r.desc,r.tipo); if(sg)cat.value=sg.cat; subs(sg?.sub||''); cat.onchange=()=>subs();
+        function duplicate(){return allMovs().some(m=>m.tipo===r.tipo&&!m.skip&&m.data===date.value&&Math.abs(m.valor-Number(val.value))<.005&&same(m.descricao,desc.value));}
         function check(){const d=duplicate(); warn.textContent=d?'Possível duplicado existente — confirme antes de importar.':''; if(d)ck.checked=false;}
         ck.checked=false; [desc,val,date,account].forEach(n=>n.addEventListener('change',check)); check();
-        box.append(el('label',{},[ck,document.createTextNode(' Confirmar pagamento · '+(r.source||'Origem não identificada'))]),el('div',{class:'muted small',text:r.raw}),field('Comerciante',desc),field('Valor (€)',val),field('Data real do pagamento',date),field('Conta debitada',account),field('Categoria',cat),field('Subcategoria',sub),warn); list.append(box); entries.push({ck,desc,val,date,account,cat,sub,duplicate});
+        box.append(el('label',{},[ck,document.createTextNode(' Confirmar '+r.tipo+' · '+(r.source||'Origem não identificada')+(r.time?' · '+r.time:''))]),el('div',{class:'muted small',text:r.raw}),field('Comerciante',desc),field('Valor (€)',val),field('Data real do pagamento',date),field('Conta debitada',account),field('Categoria',cat),field('Subcategoria',sub),warn); list.append(box); entries.push({ck,desc,val,date,account,cat,sub,duplicate,r});
       }
       if(!entries.length)return;
       list.append(el('button',{class:'btn primary',type:'button',text:'Guardar pagamentos confirmados',onclick:()=>{
@@ -2555,7 +2572,7 @@ button.rowi:hover { background: var(--panel-2); }
         const keys=chosen.map(e=>[e.date.value,e.account.value,chaveDesc(e.desc.value),r2(Number(e.val.value))].join('|'));
         if((new Set(keys).size!==keys.length||chosen.some(e=>e.duplicate()))&&!confirm('Existem pagamentos semelhantes. Confirma que são operações distintas?'))return;
         const before=clone(S), lote=uid(); cfg.regras=Array.isArray(cfg.regras)?cfg.regras:[];
-        chosen.forEach(e=>{const desc=e.desc.value.trim(),k=chaveDesc(desc);putMov(uid(),{tipo:'despesa',categoria:e.cat.value,subcategoria:e.sub.value,conta:e.account.value,cartao:'',descricao:desc,valor:r2(Number(e.val.value)),data:e.date.value,pago:true,importado:lote,criado:new Date().toISOString()});if(k){const rule=cfg.regras.find(x=>x.k===k&&x.tipo==='despesa');if(rule){rule.cat=e.cat.value;rule.sub=e.sub.value;}else cfg.regras.push({k,tipo:'despesa',cat:e.cat.value,sub:e.sub.value});}});
+        chosen.forEach(e=>{const desc=e.desc.value.trim(),k=chaveDesc(desc);putMov(uid(),{tipo:e.r.tipo,categoria:e.cat.value,subcategoria:e.sub.value,conta:e.account.value,cartao:'',descricao:desc,valor:r2(Number(e.val.value)),data:e.date.value,hora:e.r.time,pago:true,importado:lote,criado:new Date().toISOString()});if(k){const rule=cfg.regras.find(x=>x.k===k&&x.tipo===e.r.tipo);if(rule){rule.cat=e.cat.value;rule.sub=e.sub.value;}else cfg.regras.push({k,tipo:e.r.tipo,cat:e.cat.value,sub:e.sub.value});}});
         if(!save()){S=before;cfg=S.config.categorias;return;} fecharPainel();render();toast(chosen.length+' pagamentos importados');
       }}));
     }

@@ -1,1 +1,2 @@
-MRC Finance PRO V6.4 — produção. Publicar apenas em despesas-pro. Firebase original mrc-47d1f. Exportar cópia de segurança antes de atualizar. Confirmar saldos e sincronização antes de qualquer reinício financeiro.
+MRC Finance PRO 6.5.3 — Produção
+Publicar apenas em despesas-pro. Firebase original mrc-47d1f. Fazer cópia de segurança antes de atualizar.

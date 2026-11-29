@@ -1,1 +1,1 @@
-MRC Finance PRO V5.0 — Atualização incremental da V4.0. Backup antes de atualizar. Novo painel responsivo, análise por etiquetas, calendário, conciliação manual e personalização local. Firebase e modelo de dados preservados. Não cria contas independentes por perfil. Testar em ambos os dispositivos antes de reiniciar dados.
+MRC Finance PRO V6.4 — produção. Publicar apenas em despesas-pro. Firebase original mrc-47d1f. Exportar cópia de segurança antes de atualizar. Confirmar saldos e sincronização antes de qualquer reinício financeiro.

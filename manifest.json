@@ -1,14 +1,14 @@
 {
-  "name": "MRC Finance PRO",
-  "short_name": "MRC Finance",
-  "description": "Receitas, despesas, categorias e orçamento mensal.",
+  "name": "Personal Finance PRO",
+  "short_name": "Personal Finance",
+  "description": "Gestão financeira pessoal e familiar",
   "lang": "pt-PT",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f2f4f1",
-  "theme_color": "#0e7c66",
+  "background_color": "#f4f6f1",
+  "theme_color": "#537c42",
   "icons": [
     {
       "src": "icon-192.png",

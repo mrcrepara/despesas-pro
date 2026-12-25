@@ -62,3 +62,17 @@ IDENTIDADE VISUAL PREMIUM RV
 - Se o atalho antigo continuar com o ícone MRC, aguarde a atualização/reabra a aplicação;
   pode ser necessário recriar apenas o atalho depois de verificar os dados e a sincronização.
   Não limpe os dados do navegador.
+
+
+CORREÇÃO DO ÍCONE RV – v3
+Esta revisão mantém o mesmo ID do PWA, endereço, funcionamento, autenticação Firebase
+e dados financeiros. Foram usados novos nomes de ficheiro para evitar reutilização
+dos ícones antigos em cache. Publique TODOS os ficheiros desta pasta no repositório
+original, incluindo os novos PNG e manifest-rv-v3.json. Não elimine ficheiros antigos.
+Após a publicação, abra o endereço habitual e acrescente rv-premium-512-v3.png
+para verificar se o novo logótipo RV está efetivamente publicado.
+Recarregue no PC e no Safari. Um atalho já instalado pode manter o ícone antigo mesmo
+com o novo manifesto. Se necessário, após confirmação da cópia de segurança JSON
+e sincronização nos dois dispositivos, recrie apenas o atalho. Não limpe os dados do
+navegador e não aceite opções para eliminar dados associados à aplicação.
+A alteração não foi publicada ou testada no PC/iPhone reais.

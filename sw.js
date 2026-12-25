@@ -1,6 +1,6 @@
 // Gestor de Despesas — funciona sem internet. Mude a versão quando atualizar os ficheiros.
-const CACHE = 'gestor-despesas-pro-v701-rv2';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
+const CACHE = 'gestor-despesas-pro-v701-rv3';
+const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png', './manifest-rv-v3.json', './rv-premium-192-v3.png', './rv-premium-512-v3.png', './rv-premium-maskable-512-v3.png', './rv-premium-apple-180-v3.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('gestor-despesas-pro-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
